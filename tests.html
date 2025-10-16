@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Tests - Student Finance Tracker</title>
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Quick Manual Tests</h1>
+      <ol>
+        <li>Load seed: Click Settings -> Load Seed Data</li>
+        <li>
+          Search: enter text like <code>coffee</code> or <code>food</code> to
+          find matching transactions (case-insensitive)
+        </li>
+        <li>
+          Sort: Try sorting by Date, Description, Amount in ascending/descending
+          order
+        </li>
+        <li>Import/Export: Export JSON then import it back</li>
+        <li>
+          Validation: Try description with trailing space and invalid amount
+          like <code>12.345</code> or non-numeric input
+        </li>
+        <li>
+          Add/Edit: Create a new transaction, then edit it and verify changes
+        </li>
+        <li>Delete: Remove a transaction and confirm it's gone</li>
+        <li>
+          Spending Cap: Set a cap in Settings and trigger an alert by exceeding
+          it
+        </li>
+        <li>
+          Chart: Verify the Last 7 Days chart displays correctly with
+          color-coded bars
+        </li>
+        <li>
+          Currency: Set alternate currencies with exchange rates in Settings
+        </li>
+      </ol>
+    </main>
+  </body>
+</html>

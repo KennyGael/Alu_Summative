@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Student Finance Tracker</title>
+    <link rel="stylesheet" href="styles/main.css" />
+    <meta
+      name="description"
+      content="Student Finance Tracker — manage budgets, expenses, and income"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container">
+        <h1 class="logo">Student Finance Tracker</h1>
+        <nav aria-label="Primary">
+          <ul class="nav-list">
+            <li><a href="#dashboard" data-nav>Dashboard</a></li>
+            <li><a href="#transactions" data-nav>Transactions</a></li>
+            <li><a href="#add" data-nav>Add</a></li>
+            <li><a href="#settings" data-nav>Settings</a></li>
+            <li><a href="#about" data-nav>About</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="container" tabindex="-1">
+      <section id="dashboard" class="panel" aria-labelledby="dashboard-title">
+        <h2 id="dashboard-title">Dashboard</h2>
+        <div class="stats-grid" id="stats">
+          <!-- Filled by JS -->
+        </div>
+        <div class="chart-panel" aria-live="polite" id="cap-alert"></div>
+        <div class="chart-wrapper">
+          <h3 class="chart-title">Last 7 Days Activity</h3>
+          <div
+            class="chart"
+            id="trend-chart"
+            aria-hidden="false"
+            role="img"
+            aria-label="Spending trend for last 7 days"
+          ></div>
+        </div>
+      </section>
+
+      <section
+        id="transactions"
+        class="panel"
+        aria-labelledby="transactions-title"
+      >
+        <h2 id="transactions-title">Transactions</h2>
+        <div class="search-bar">
+          <label for="search">Search</label>
+          <input
+            id="search"
+            placeholder="Search transactions (e.g. Lunch, Food, Transport)"
+          />
+          <button id="clear-search" class="btn">Clear</button>
+        </div>
+
+        <div class="table-controls">
+          <div class="sort-controls">
+            <label for="sort-by">Sort by</label>
+            <select id="sort-by">
+              <option value="date">Date</option>
+              <option value="description">Description</option>
+              <option value="amount">Amount</option>
+            </select>
+            <button id="sort-dir" class="btn">Asc</button>
+          </div>
+          <div class="export-controls">
+            <button id="export-json" class="btn">Export JSON</button>
+            <button id="import-json" class="btn">Import JSON</button>
+            <input
+              id="file-input"
+              type="file"
+              accept="application/json"
+              hidden
+            />
+          </div>
+        </div>
+
+        <div id="records" class="records" role="region" aria-live="polite">
+          <!-- Table rendered by JS -->
+        </div>
+      </section>
+
+      <section id="add" class="panel" aria-labelledby="add-title">
+        <h2 id="add-title">Add / Edit Transaction</h2>
+        <form id="txn-form" novalidate>
+          <div class="form-row">
+            <label for="description">Description</label>
+            <input id="description" name="description" required />
+            <div class="hint" id="desc-hint">No leading/trailing spaces</div>
+          </div>
+
+          <div class="form-row">
+            <label for="amount">Amount</label>
+            <input id="amount" name="amount" inputmode="decimal" required />
+          </div>
+
+          <div class="form-row">
+            <label for="date">Date</label>
+            <input id="date" name="date" type="date" required />
+          </div>
+
+          <div class="form-row">
+            <label for="category">Category</label>
+            <input
+              id="category"
+              name="category"
+              list="category-list"
+              required
+            />
+            <datalist id="category-list">
+              <option>Food</option>
+              <option>Books</option>
+              <option>Transport</option>
+              <option>Entertainment</option>
+              <option>Fees</option>
+              <option>Other</option>
+            </datalist>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn primary">Save</button>
+            <button type="button" id="reset-form" class="btn">Reset</button>
+          </div>
+          <input type="hidden" id="txn-id" />
+        </form>
+      </section>
+
+      <section id="settings" class="panel" aria-labelledby="settings-title">
+        <h2 id="settings-title">Settings</h2>
+        <form id="settings-form">
+          <div class="form-row">
+            <label for="base-currency">Base currency</label>
+            <input id="base-currency" value="USD" />
+          </div>
+          <div class="form-row">
+            <label for="alt1">Alternate currency 1</label>
+            <input id="alt1" value="EUR" />
+            <label for="rate1">Rate (1 base = x alt)</label>
+            <input id="rate1" inputmode="decimal" />
+          </div>
+          <div class="form-row">
+            <label for="alt2">Alternate currency 2</label>
+            <input id="alt2" value="GBP" />
+            <label for="rate2">Rate (1 base = x alt)</label>
+            <input id="rate2" inputmode="decimal" />
+          </div>
+          <div class="form-row">
+            <label for="cap">Spending cap (amount)</label>
+            <input id="cap" inputmode="decimal" />
+          </div>
+          <div class="form-actions">
+            <button id="save-settings" class="btn primary">
+              Save Settings
+            </button>
+          </div>
+          <div class="form-row">
+            <button id="import-seed" class="btn">Load Seed Data</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="about" class="panel" aria-labelledby="about-title">
+        <h2 id="about-title">About</h2>
+        <p>
+          Student Finance Tracker — a lightweight, privacy-first app to track
+          budgets and spending. Demo GitHub:
+          <a href="#">github.com/KennyGael</a>
+        </p>
+        <p>
+          Contact:
+          <a
+            href="mailto:k.ishimweg@alustudent.com
+"
+            >k.ishimweg@alustudent.com
+          </a>
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>&copy; 2025 Student Finance Tracker</p>
+      </div>
+    </footer>
+
+    <script src="scripts/storage.js" type="module"></script>
+    <script src="scripts/validators.js" type="module"></script>
+    <script src="scripts/state.js" type="module"></script>
+    <script src="scripts/ui.js" type="module"></script>
+  </body>
+</html>
